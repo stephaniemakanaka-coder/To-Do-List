@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>To-Do App</title>
+
+<style>
+/* 🌙 Background */
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: linear-gradient(135deg, #1e1e2f, #0f0f1a);
+color: white;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+}
+
+/* 📦 App container */
+.app {
+width: 320px;
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(255,255,255,0.1);
+border-radius: 20px;
+padding: 20px;
+box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* ✨ Title */
+h1 {
+text-align: center;
+font-size: 22px;
+margin-bottom: 15px;
+}
+
+/* 🧠 Input section */
+.input-box {
+display: flex;
+gap: 8px;
+}
+
+input {
+flex: 1;
+padding: 10px;
+border-radius: 10px;
+border: none;
+outline: none;
+}
+
+/* ➕ Button */
+button {
+padding: 10px 12px;
+border: none;
+border-radius: 10px;
+background: #6d28d9;
+color: white;
+cursor: pointer;
+transition: 0.2s;
+}
+
+button:hover {
+background: #7c3aed;
+transform: scale(1.05);
+}
+
+/* 📝 Task list */
+ul {
+list-style: none;
+padding: 0;
+margin-top: 15px;
+}
+
+/* 📌 Task item */
+li {
+background: rgba(255,255,255,0.07);
+margin: 8px 0;
+padding: 10px;
+border-radius: 10px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+transition: 0.2s;
+}
+
+li:hover {
+transform: scale(1.02);
+}
+
+/* ✔ completed */
+.done {
+text-decoration: line-through;
+opacity: 0.5;
+}
+
+/* ❌ delete */
+.delete {
+background: transparent;
+border: none;
+color: #ff4d6d;
+cursor: pointer;
+font-size: 16px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+<h1>📝 My To-Do App</h1>
+
+<div class="input-box">
+<input id="taskInput" placeholder="Add a task...">
+<button onclick="addTask()">Add</button>
+</div>
+
+<ul id="list"></ul>
+</div>
+
+<script>
+function addTask() {
+let input = document.getElementById("taskInput");
+let text = input.value.trim();
+
+if (!text) return;
+
+let li = document.createElement("li");
+
+let span = document.createElement("span");
+span.textContent = text;
+
+span.onclick = () => span.classList.toggle("done");
+
+let del = document.createElement("button");
+del.textContent = "✕";
+del.className = "delete";
+del.onclick = () => li.remove();
+
+li.appendChild(span);
+li.appendChild(del);
+
+document.getElementById("list").appendChild(li);
+
+input.value = "";
+}
+</script>
+
+</body>
+</html>
